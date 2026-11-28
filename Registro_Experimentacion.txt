@@ -1,0 +1,22 @@
+==============================================================================
+REGISTRO DE EXPERIMENTACION - 2026-11-28 16:44:25
+Motor: SQL Server 2025 Express LocalDB (instancia (localdb)\MSSQLLocalDB)
+Base de trabajo: ExperimentoMinimarket (creada para la prueba, sin tocar proyecto_dw)
+Fuentes: nuevos datos/Ventas_Prueba_A.csv, Ventas_Prueba_B.csv, Compras_Prueba_C.csv
+Metodo: BULK INSERT a tablas stage VARCHAR y conversion a tablas tipadas; 3 repeticiones por consulta
+
+CARGA Ventas_Prueba_A: 60.3 ms | 5200 filas
+CARGA Ventas_Prueba_B: 54.7 ms | 6000 filas
+CARGA Compras_Prueba_C: 50.3 ms | 5500 filas
+CARGA Dim_Tiempo: 12.9 ms | 638 filas
+CARGA Dim_Producto: 7.8 ms | 80 filas
+
+CONSULTAS (tiempo de respuesta en milisegundos)
+Q1_Agregacion_Ventas_A: min 4.9 ms | prom 7.8 ms | max 13.5 ms | 80 filas devueltas
+Q2_Ventas_B_por_Mes: min 4.9 ms | prom 11.3 ms | max 23.7 ms | 9 filas devueltas
+Q3_Compras_por_Proveedor: min 4.1 ms | prom 7.5 ms | max 11.1 ms | 20 filas devueltas
+Q4_Join_Tres_Fuentes: min 9925.3 ms | prom 10050.6 ms | max 10229.4 ms | 80 filas devueltas
+
+DATABRICKS: pendiente de ejecucion. Notebook: Experimentos/experimento_databricks.ipynb
+Para registrar los tiempos de Databricks, ejecuta el notebook y copia su salida a este archivo.
+==============================================================================
