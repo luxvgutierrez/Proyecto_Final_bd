@@ -1,0 +1,42 @@
+Ventas Totales = SUM(Fact_Ventas_Limpio[importe_total])
+
+Ticket Promedio = DIVIDE([Ventas Totales], COUNTROWS(Fact_Ventas_Limpio))
+
+Cantidad Vendida = SUM(Fact_Ventas_Limpio[cantidad])
+
+Numero de Ventas = COUNTROWS(Fact_Ventas_Limpio)
+
+Monto Compras = SUM(Fact_Compras_Limpio[subtotal])
+
+Cantidad Comprada = SUM(Fact_Compras_Limpio[cantidad])
+
+Stock Actual = LASTNONBLANKVALUE(Dim_Tiempo_Limpio[fecha], SUM(Fact_Inventario_Snapshot_Limpio[stock_cantidad]))
+
+Ventas YTD = TOTALYTD([Ventas Totales], Dim_Tiempo_Limpio[fecha])
+
+Mes con Mayor Venta = MAXX(VALUES(Dim_Tiempo_Limpio[nombre_mes]), [Ventas Totales])
+
+Cliente con Mayor Pago = MAXX(VALUES(Dim_Cliente_Limpio[sk_cliente]), [Ventas Totales])
+
+Trabajador con Mayor Venta = MAXX(VALUES(Dim_Trabajador_Limpio[sk_trabajador]), [Ventas Totales])
+
+Producto mas Vendido = MAXX(VALUES(Dim_Producto_Limpio[descripcion]), [Cantidad Vendida])
+
+Ventas Mayores al Promedio =
+CALCULATE(
+    [Ventas Totales],
+    FILTER(
+        Fact_Ventas_Limpio,
+        Fact_Ventas_Limpio[importe_total] > AVERAGE(Fact_Ventas_Limpio[importe_total])
+    )
+)
+
+Margen de Ventas = DIVIDE([Ventas Totales] - [Monto Compras], [Ventas Totales])
+
+Ventas Online = CALCULATE([Ventas Totales], Dim_Condicion_Venta_Limpio[tipo_venta] = "Online")
+
+Ventas Pendientes de Pago = CALCULATE([Ventas Totales], Dim_Condicion_Venta_Limpio[estado_pago] = "P")
+
+Compras a Credito = CALCULATE([Monto Compras], Dim_Documento_Ingreso_Limpio[tipo_pago] <> "Contado")
+
+Precio Promedio Abastecimiento = AVERAGE(Bridge_Abastecimiento_Limpio[precio_abastecimiento])
